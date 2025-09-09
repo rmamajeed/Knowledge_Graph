@@ -1,0 +1,39 @@
+graph TD
+    Start[System Starts] --> LoadConfig[Load config.yaml]
+    LoadConfig --> CheckConfig{auto_index_on_startup<br/>= true?}
+    
+    CheckConfig -->|No| SkipAll[Skip Auto-indexing<br/>Use manual tools only]
+    CheckConfig -->|Yes| CheckDB{Does ./chroma_db<br/>exist?}
+    
+    CheckDB -->|No| IndexAll[Auto-index all documents<br/>in ./Documents]
+    CheckDB -->|Yes| CheckDocs{Is vector store<br/>empty?}
+    
+    CheckDocs -->|Yes<br/>0 chunks| IndexAll
+    CheckDocs -->|No<br/>43 chunks| SkipIndex[Skip auto-indexing<br/>Load existing index]
+    
+    IndexAll --> Process[Process Documents]
+    Process --> Extract[Extract text, tables, OCR]
+    Extract --> Chunk[Split into chunks<br/>2000 chars each]
+    Chunk --> Embed[Create embeddings<br/>Google embedding-001]
+    Embed --> Store[Store in ChromaDB]
+    Store --> BM25[Build BM25 index]
+    BM25 --> Ready[System Ready]
+    
+    SkipIndex --> LoadVS[Load ChromaDB<br/>vector store]
+    LoadVS --> LoadBM25[Load BM25 index<br/>from pickle file]
+    LoadBM25 --> Ready
+    
+    SkipAll --> Ready
+    
+    Ready --> Running[RAG System Running]
+    Running --> NewDoc{New document<br/>added to folder?}
+    
+    NewDoc -->|Yes| Manual[Must manually index:<br/>load_and_index_documents()]
+    NewDoc -->|No| Continue[Continue using<br/>existing index]
+    
+    style Start fill:#4CAF50,color:#fff
+    style Ready fill:#2196F3,color:#fff
+    style Running fill:#9C27B0,color:#fff
+    style IndexAll fill:#FF9800,color:#fff
+    style SkipIndex fill:#607D8B,color:#fff
+    style Manual fill:#F44336,color:#fff 

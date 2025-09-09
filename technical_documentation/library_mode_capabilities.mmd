@@ -1,0 +1,70 @@
+graph TB
+    subgraph "What You Can Add to Library Mode"
+        LM[Current Library Mode<br/>ChromaDB]
+        
+        subgraph "Document Processing ✅"
+            OCR[OCR Support<br/>pytesseract]
+            TABLE[Table Extraction<br/>tabula-py]
+            META[Advanced Metadata<br/>PyPDF2]
+            FORMATS[DOCX, HTML Support<br/>More loaders]
+            VERSION[Document Versioning<br/>Git-like tracking]
+        end
+        
+        subgraph "Search Features ✅"
+            HYBRID[Hybrid Search<br/>Semantic + BM25]
+            EXPAND[Query Expansion<br/>Synonyms]
+            RERANK[ML Re-ranking<br/>Post-processing]
+            FILTER[Advanced Filters<br/>App layer]
+            NER[Entity Extraction<br/>spaCy]
+        end
+        
+        subgraph "Analytics & UI ✅"
+            ANALYTICS[Usage Analytics<br/>SQLite tracking]
+            ADMIN[Admin Interface<br/>Streamlit/Flask]
+            CACHE[Result Caching<br/>In-memory]
+            MONITOR[App Monitoring<br/>Logging]
+        end
+        
+        LM --> OCR
+        LM --> TABLE
+        LM --> META
+        LM --> FORMATS
+        LM --> VERSION
+        
+        LM --> HYBRID
+        LM --> EXPAND
+        LM --> RERANK
+        LM --> FILTER
+        LM --> NER
+        
+        LM --> ANALYTICS
+        LM --> ADMIN
+        LM --> CACHE
+        LM --> MONITOR
+    end
+    
+    subgraph "What ACTUALLY Needs Server Mode"
+        SM[Server Mode Required]
+        
+        MULTI[Multiple Users<br/>Concurrent access]
+        REMOTE[Remote Access<br/>Network connectivity]
+        HA[High Availability<br/>99.9% uptime]
+        SCALE[Horizontal Scaling<br/>Multiple instances]
+        POOL[Connection Pooling<br/>Resource management]
+        
+        SM --> MULTI
+        SM --> REMOTE
+        SM --> HA
+        SM --> SCALE
+        SM --> POOL
+    end
+    
+    style LM fill:#9f9
+    style SM fill:#f99
+    style OCR fill:#bfb
+    style TABLE fill:#bfb
+    style META fill:#bfb
+    style HYBRID fill:#bbf
+    style EXPAND fill:#bbf
+    style MULTI fill:#fbb
+    style REMOTE fill:#fbb 

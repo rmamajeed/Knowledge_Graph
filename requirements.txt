@@ -1,0 +1,69 @@
+# Core Google ADK
+google-adk>=0.14.0
+google-generativeai>=0.7.0
+google-auth>=2.23.0
+
+# LangChain RAG Components (Phase 1)
+langchain>=0.3.0
+langchain-community>=0.3.0
+langchain-google-genai>=2.0.0
+pypdf>=3.17.0
+
+# Vector Database
+chromadb>=0.4.0
+
+# Document Processing
+tqdm>=4.66.0
+
+# Configuration
+python-dotenv>=1.0.0
+pyyaml>=6.0
+
+# ===============================================
+# Phase 2.1: Enhanced Document Processing
+# ===============================================
+
+# Table Extraction
+# tabula-py>=2.8.0  # Not needed - using PyMuPDF for Java-free table extraction
+pandas>=2.0.0
+
+# Image Processing & OCR [[memory:8112108]]
+pytesseract>=0.3.10
+pdf2image>=1.16.3
+Pillow>=10.0.0
+PyMuPDF>=1.23.0  # For image extraction from PDFs and table extraction
+
+# Hybrid Search
+rank-bm25>=0.2.2
+numpy>=1.20.0  # Required for BM25 and vector operations
+
+# Test Document Creation
+reportlab>=4.0.0  # For creating test PDFs with tables
+
+# ===============================================
+# Optional/Future Dependencies (commented out)
+# ===============================================
+# fastapi>=0.100.0
+# uvicorn>=0.23.0
+# aiohttp>=3.8.0
+# litellm>=1.0.0
+# deprecated>=1.2.14
+# langchain-google-vertexai>=1.0.0
+# google-cloud-aiplatform>=1.38.0
+# tiktoken>=0.5.0
+
+# ===============================================
+# System Dependencies (need manual installation):
+# ===============================================
+# - tesseract-ocr (for OCR functionality)
+#   Ubuntu/Debian: sudo apt-get install tesseract-ocr
+#   Mac: brew install tesseract
+#   
+# - poppler-utils (for pdf2image)
+#   Ubuntu/Debian: sudo apt-get install poppler-utils
+#   Mac: brew install poppler
+#
+# - Java (only if using tabula-py, which we're not using anymore)
+#
+# - Additional language packs for tesseract (optional):
+#   sudo apt-get install tesseract-ocr-[lang]

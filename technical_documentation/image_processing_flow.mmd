@@ -1,0 +1,64 @@
+graph TB
+    subgraph "Image Processing in Library Mode ✅"
+        INPUT[Input Documents]
+        
+        subgraph "Document Types"
+            PDF1[PDFs with Images<br/>Charts, Diagrams]
+            PDF2[Scanned PDFs<br/>Image-based text]
+            IMG1[Standalone Images<br/>.jpg, .png, .gif]
+            IMG2[Screenshots<br/>Mixed content]
+            IMG3[Photos with Text<br/>Signs, Labels]
+        end
+        
+        subgraph "Processing Pipeline (All Local!)"
+            OCR[OCR Engine<br/>pytesseract]
+            EXTRACT[Image Extraction<br/>PyMuPDF]
+            CAPTION[Image Description<br/>BLIP model]
+            CLASSIFY[Image Classification<br/>Vision models]
+        end
+        
+        subgraph "Storage"
+            CHROMA[ChromaDB<br/>Library Mode]
+            META[Metadata<br/>Image info, source]
+        end
+        
+        subgraph "Search Capabilities"
+            SEARCH1[Text in Images<br/>OCR content]
+            SEARCH2[Image Descriptions<br/>Visual content]
+            SEARCH3[Combined Search<br/>Text + Visual]
+        end
+        
+        INPUT --> PDF1
+        INPUT --> PDF2
+        INPUT --> IMG1
+        INPUT --> IMG2
+        INPUT --> IMG3
+        
+        PDF1 --> EXTRACT
+        PDF2 --> OCR
+        IMG1 --> OCR
+        IMG2 --> OCR
+        IMG3 --> OCR
+        
+        EXTRACT --> OCR
+        EXTRACT --> CAPTION
+        IMG1 --> CAPTION
+        IMG2 --> CLASSIFY
+        
+        OCR --> CHROMA
+        CAPTION --> CHROMA
+        CLASSIFY --> META
+        META --> CHROMA
+        
+        CHROMA --> SEARCH1
+        CHROMA --> SEARCH2
+        CHROMA --> SEARCH3
+    end
+    
+    style PDF1 fill:#bfb
+    style PDF2 fill:#bfb
+    style IMG1 fill:#bbf
+    style IMG2 fill:#bbf
+    style IMG3 fill:#bbf
+    style CHROMA fill:#f9f
+    style OCR fill:#ff9 

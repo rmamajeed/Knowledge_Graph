@@ -1,0 +1,66 @@
+# Sample Document for Testing RAG System
+
+## Introduction to RAG Systems
+
+Retrieval-Augmented Generation (RAG) is a powerful technique that combines the capabilities of large language models with external knowledge retrieval. This approach allows AI systems to access and utilize information from documents, databases, and other sources to provide more accurate and contextual responses.
+
+## Key Components of RAG
+
+### 1. Document Processing
+- Documents are loaded and parsed into manageable chunks
+- Text is split using various strategies (sentence, paragraph, or token-based)
+- Metadata is preserved for source tracking
+
+### 2. Embedding Generation
+- Text chunks are converted into numerical vectors
+- These embeddings capture semantic meaning
+- Popular models include OpenAI embeddings, Google embeddings, and open-source alternatives
+
+### 3. Vector Storage
+- Embeddings are stored in vector databases
+- ChromaDB, Pinecone, and Weaviate are popular choices
+- Enables efficient similarity search
+
+### 4. Retrieval Process
+- User queries are converted to embeddings
+- Similar documents are found using vector similarity
+- Top-k most relevant chunks are retrieved
+
+### 5. Response Generation
+- Retrieved context is provided to the LLM
+- The model generates responses based on the context
+- Sources can be cited for transparency
+
+## Benefits of RAG Systems
+
+1. **Reduced Hallucination**: By grounding responses in actual documents
+2. **Dynamic Knowledge**: Easy to update knowledge base without retraining
+3. **Source Attribution**: Can cite specific documents and pages
+4. **Domain Specificity**: Can be tailored to specific domains or organizations
+5. **Cost Effective**: No need to fine-tune large models
+
+## Common Use Cases
+
+- Customer Support: Answering questions from documentation
+- Research Assistance: Finding relevant information from papers
+- Legal Document Analysis: Searching through contracts and regulations
+- Educational Tools: Creating study aids from textbooks
+- Enterprise Knowledge Management: Accessing company documentation
+
+## Best Practices
+
+1. **Chunk Size Optimization**: Balance between context and precision
+2. **Overlap Strategy**: Ensure continuity between chunks
+3. **Metadata Enrichment**: Add relevant metadata for filtering
+4. **Regular Updates**: Keep the vector database current
+5. **Quality Control**: Validate retrieval accuracy regularly
+
+## Conclusion
+
+RAG systems represent a significant advancement in making AI more reliable and practical for real-world applications. By combining the reasoning capabilities of LLMs with the precision of information retrieval, they offer a powerful solution for knowledge-intensive tasks.
+
+---
+
+This document was created as a test sample for the PDF Agent RAG implementation.
+Date: December 2024
+Version: 1.0 

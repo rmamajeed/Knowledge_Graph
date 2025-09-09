@@ -1,0 +1,70 @@
+graph TB
+    subgraph "PDF Agent RAG System Architecture"
+        
+        subgraph "Core Components"
+            GA[Google ADK Agent<br/>Pdf_agent]
+            RT[PDFRAGTool Class<br/>rag_tools.py]
+            GA --> RT
+        end
+        
+        subgraph "LangChain Components"
+            LC1[PyPDFLoader<br/>Document Loading]
+            LC2[DirectoryLoader<br/>Batch Loading]
+            LC3[TextLoader<br/>Text Files]
+            LC4[RecursiveCharacterTextSplitter<br/>Chunking]
+            LC5[GoogleGenerativeAIEmbeddings<br/>Embedding Generation]
+            LC6[LangChain Chroma Wrapper<br/>Vector Store Interface]
+        end
+        
+        subgraph "Storage Layer"
+            CDB[ChromaDB<br/>Vector Database]
+            FS[File System<br/>./chroma_db/]
+            DOCS[Documents Folder<br/>./Documents/]
+            CDB --> FS
+        end
+        
+        subgraph "Configuration"
+            CFG[config.yaml]
+            ENV[.env<br/>GOOGLE_API_KEY]
+        end
+        
+        subgraph "Exposed Tools"
+            T1[search_documents]
+            T2[load_and_index_documents]  
+            T3[add_single_document]
+            T4[get_statistics]
+        end
+        
+        RT --> LC1
+        RT --> LC2
+        RT --> LC3
+        RT --> LC4
+        RT --> LC5
+        RT --> LC6
+        
+        LC1 --> DOCS
+        LC2 --> DOCS
+        LC3 --> DOCS
+        
+        LC4 --> LC6
+        LC5 --> LC6
+        LC6 --> CDB
+        
+        RT --> CFG
+        RT --> ENV
+        
+        GA --> T1
+        GA --> T2
+        GA --> T3
+        GA --> T4
+        
+        T1 --> RT
+        T2 --> RT
+        T3 --> RT
+        T4 --> RT
+    end
+    
+    style GA fill:#f9f,stroke:#333,stroke-width:4px
+    style RT fill:#bbf,stroke:#333,stroke-width:2px
+    style CDB fill:#fbb,stroke:#333,stroke-width:2px
+    style LC6 fill:#bfb,stroke:#333,stroke-width:2px 

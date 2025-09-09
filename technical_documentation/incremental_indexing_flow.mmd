@@ -1,0 +1,51 @@
+graph TB
+    Start[System Starts] --> LoadTracker[Load indexed_documents.json]
+    
+    LoadTracker --> TrackerExists{Tracker<br/>exists?}
+    TrackerExists -->|No| FirstRun[First Run:<br/>Create empty tracker]
+    TrackerExists -->|Yes| LoadData[Load indexed<br/>document list]
+    
+    FirstRun --> ScanFolder[Scan Documents folder]
+    LoadData --> ScanFolder
+    
+    ScanFolder --> Compare[Compare folder vs tracker]
+    
+    Compare --> FindNew[Find NEW documents<br/>Not in tracker]
+    Compare --> FindModified[Find MODIFIED documents<br/>Hash changed]
+    Compare --> FindDeleted[Find DELETED documents<br/>No longer exist]
+    
+    FindNew --> HasNew{Any new<br/>documents?}
+    HasNew -->|Yes| IndexNew[Index ONLY new documents]
+    HasNew -->|No| SkipNew[Skip new indexing]
+    
+    FindModified --> HasModified{Any modified<br/>& enabled?}
+    HasModified -->|Yes| ReindexModified[Re-index modified]
+    HasModified -->|No| SkipModified[Skip modified]
+    
+    FindDeleted --> HasDeleted{Any deleted<br/>& enabled?}
+    HasDeleted -->|Yes| CleanupChunks[Remove chunks<br/>from vector store]
+    HasDeleted -->|No| SkipDeleted[Skip cleanup]
+    
+    IndexNew --> UpdateTracker[Update tracker:<br/>Mark as indexed]
+    ReindexModified --> UpdateTracker
+    CleanupChunks --> UpdateTracker
+    
+    SkipNew --> Ready[System Ready]
+    SkipModified --> Ready
+    SkipDeleted --> Ready
+    UpdateTracker --> Ready
+    
+    Ready --> Monitor[Monitor for changes]
+    
+    subgraph "Example: Day 2 with 2 new docs"
+        E1[Documents folder:<br/>5 files total] --> E2[Tracker shows:<br/>3 indexed]
+        E2 --> E3[Difference:<br/>2 new files]
+        E3 --> E4[Action:<br/>Index only 2 new]
+    end
+    
+    style Start fill:#4CAF50,color:#fff
+    style Ready fill:#2196F3,color:#fff
+    style IndexNew fill:#FF9800,color:#fff
+    style ReindexModified fill:#FFC107,color:#000
+    style CleanupChunks fill:#F44336,color:#fff
+    style UpdateTracker fill:#9C27B0,color:#fff 

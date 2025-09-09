@@ -1,0 +1,18 @@
+This is a test document for incremental indexing.
+Created on: 2025-09-08
+
+The incremental indexing feature should detect this as a new document
+and index only this file, not the existing ones.
+
+Key features of incremental indexing:
+1. Detects new documents automatically
+2. Skips already indexed documents
+3. Tracks document metadata
+4. Fast startup times
+5. Efficient resource usage
+
+This document is being used to test that the system correctly:
+- Identifies it as new
+- Indexes only this document
+- Updates the tracker file
+- Maintains existing index for other documents 

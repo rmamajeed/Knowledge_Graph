@@ -1,0 +1,49 @@
+graph TB
+    subgraph "Library Mode - Current Setup"
+        subgraph "Single Process"
+            APP1[PDF Agent Application]
+            LIB1[ChromaDB Library<br/>Embedded]
+            SQL1[SQLite File<br/>./chroma_db/]
+            
+            APP1 --> LIB1
+            LIB1 --> SQL1
+        end
+        
+        USER1[User 1] --> APP1
+        USER2[User 2] -.->|❌ Cannot Connect| APP1
+        USER3[User 3] -.->|❌ Cannot Connect| APP1
+    end
+    
+    subgraph "Server Mode - Phase 2"
+        subgraph "Application Layer"
+            APP2A[PDF Agent<br/>Instance 1]
+            APP2B[PDF Agent<br/>Instance 2]
+            APP2C[PDF Agent<br/>Instance 3]
+        end
+        
+        subgraph "Database Layer"
+            CHROME[ChromaDB Server<br/>Port 8000]
+            DB[Professional DB<br/>DuckDB/PostgreSQL]
+            CACHE[Connection Pool<br/>Thread Pool]
+            
+            CHROME --> CACHE
+            CACHE --> DB
+        end
+        
+        USER4[User 1] --> APP2A
+        USER5[User 2] --> APP2B
+        USER6[User 3] --> APP2C
+        USER7[User 4-100] --> APP2A
+        
+        APP2A -->|HTTP/gRPC| CHROME
+        APP2B -->|HTTP/gRPC| CHROME
+        APP2C -->|HTTP/gRPC| CHROME
+    end
+    
+    style APP1 fill:#bbf
+    style LIB1 fill:#fbb
+    style SQL1 fill:#fbf
+    
+    style CHROME fill:#9f9
+    style DB fill:#9f9
+    style CACHE fill:#ff9 

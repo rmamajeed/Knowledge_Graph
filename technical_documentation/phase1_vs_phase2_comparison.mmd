@@ -1,0 +1,71 @@
+graph TB
+    subgraph "Current Phase 1 Implementation"
+        P1[Basic RAG System]
+        P1A[Library Mode ChromaDB]
+        P1B[Semantic Search Only]
+        P1C[PDF/TXT Support]
+        P1D[Basic Logging]
+        P1E[Single User]
+        P1F[1-2 sec Response]
+        P1G[Manual Backup]
+        
+        P1 --> P1A
+        P1 --> P1B
+        P1 --> P1C
+        P1 --> P1D
+        P1 --> P1E
+        P1 --> P1F
+        P1 --> P1G
+    end
+    
+    subgraph "Phase 2 Enhancements"
+        P2[Enterprise RAG System]
+        P2A[Server Mode ChromaDB<br/>+ Connection Pooling]
+        P2B[Hybrid Search<br/>Semantic + Keyword + ML Reranking]
+        P2C[Multi-Format Support<br/>PDF/TXT/DOCX/HTML/CSV + OCR]
+        P2D[Full Monitoring<br/>Prometheus + Grafana + Alerts]
+        P2E[100+ Concurrent Users<br/>Load Balancing]
+        P2F[200-500ms Response<br/>Redis Caching]
+        P2G[Automated Backup<br/>Cloud Storage + Recovery]
+        P2H[Admin Interface<br/>Web UI]
+        P2I[Analytics Dashboard<br/>Usage Insights]
+        P2J[Document Versioning<br/>Change Tracking]
+        P2K[Advanced Metadata<br/>Author/Date/Keywords]
+        P2L[Query Expansion<br/>Synonyms + Corrections]
+        
+        P2 --> P2A
+        P2 --> P2B
+        P2 --> P2C
+        P2 --> P2D
+        P2 --> P2E
+        P2 --> P2F
+        P2 --> P2G
+        P2 --> P2H
+        P2 --> P2I
+        P2 --> P2J
+        P2 --> P2K
+        P2 --> P2L
+    end
+    
+    subgraph "Key Improvements"
+        I1[10x Performance]
+        I2[40% Better Accuracy]
+        I3[100x User Scale]
+        I4[99.9% Uptime]
+        I5[Enterprise Features]
+    end
+    
+    P1 -.->|Upgrade Path| P2
+    P2 --> I1
+    P2 --> I2
+    P2 --> I3
+    P2 --> I4
+    P2 --> I5
+    
+    style P1 fill:#bbf,stroke:#333,stroke-width:2px
+    style P2 fill:#f96,stroke:#333,stroke-width:4px
+    style I1 fill:#9f9,stroke:#333,stroke-width:2px
+    style I2 fill:#9f9,stroke:#333,stroke-width:2px
+    style I3 fill:#9f9,stroke:#333,stroke-width:2px
+    style I4 fill:#9f9,stroke:#333,stroke-width:2px
+    style I5 fill:#9f9,stroke:#333,stroke-width:2px 

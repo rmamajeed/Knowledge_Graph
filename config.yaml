@@ -1,0 +1,85 @@
+# LLM Model Configuration
+llm_config:
+  junior_agent_model: "gemini-2.0-flash"
+  pdf_agent_model: "gemini-2.0-flash"  
+  default_model: "gemini-2.0-flash"
+  temperature: 0.3  # Lowered from 0.7 for more focused, factual responses
+  max_output_tokens: 4096
+  enable_function_calling: true
+  enable_caching: false
+  request_timeout: 60  # seconds
+
+# RAG System Configuration
+rag_config:
+  chunk_size: 2000  # Increased from 1000 for better context preservation
+  chunk_overlap: 400  # Increased from 200 for better continuity
+  embedding_model: "models/embedding-001"
+  vector_dimensions: 768
+  similarity_metric: "cosine"
+  
+chromadb_config:
+  mode: "library"
+  host: "localhost"
+  port: 8000
+  persist_directory: "./chroma_db"
+  collection_name: "pdf_documents"
+  
+search_config:
+  max_results: 10  # Increased from 5 for more context
+  relevance_threshold: 0.3  # Lowered from 0.5 to get more results
+  rerank: false
+  # Phase 2.1: Hybrid Search Configuration
+  search_mode: "hybrid"  # Options: "semantic", "keyword", "hybrid"
+  hybrid_weights:
+    semantic: 0.7
+    keyword: 0.3
+  
+# Document Configuration
+document_config:
+  allowed_formats: [".pdf", ".txt"]
+  max_file_size: 50  # MB
+  documents_path: "./Documents"
+  auto_index_on_startup: true
+  # Incremental Indexing Settings (NEW)
+  incremental_indexing: true  # Enable incremental indexing (only index new/modified documents)
+  reindex_modified: false     # Whether to re-index modified documents
+  track_deletions: false       # Whether to track and clean up deleted documents
+  index_tracker_path: "./indexed_documents.json"  # Path to document tracker file
+  
+# ===============================================
+# Phase 2.1: Enhanced Document Processing
+# ===============================================
+document_processing:
+  # Table Extraction
+  extract_tables: true
+  table_extraction_method: "tabula"  # Options: "tabula", "camelot"
+  table_output_format: "markdown"  # Convert tables to markdown for better indexing
+  
+  # Image Processing
+  extract_images: true
+  process_image_files: true
+  supported_image_formats: [".jpg", ".jpeg", ".png", ".gif", ".bmp", ".tiff"]
+  
+  # OCR Configuration
+  ocr_enabled: true
+  ocr_language: "eng"  # Tesseract language code
+  ocr_confidence_threshold: 60  # Minimum confidence for OCR text
+  
+  # Processing Options
+  max_image_size_mb: 10
+  resize_large_images: true
+  target_image_width: 1920  # Resize images wider than this
+  
+# Enhanced Supported Formats (Phase 2.1)
+supported_formats:
+  documents: [".pdf", ".txt"]
+  images: [".jpg", ".jpeg", ".png", ".gif", ".bmp", ".tiff"]
+  # Future formats (Phase 2.2+)
+  # office: [".docx", ".doc", ".xlsx", ".xls", ".pptx", ".ppt"]
+  # web: [".html", ".htm", ".xml"]
+  # data: [".csv", ".json"]
+  
+logging_config:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "pdf_agent.log" 
