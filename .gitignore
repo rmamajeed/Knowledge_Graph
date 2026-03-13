@@ -1,23 +1,31 @@
 ﻿# Python virtual environment
+.venv/
 venv/
 env/
 ENV/
-.venv/
 
-# Python byte-compiled files
+# Python byte-compiled / cache
 __pycache__/
 *.py[cod]
 *$py.class
+*.pyo
 
 # Distribution / packaging
 dist/
 build/
 *.egg-info/
 
-# Local development settings
+# Local development secrets - NEVER commit
 .env
 
-# IDE files
+# Lock files (large, regeneratable)
+uv.lock
+
+# Old database / vector stores (not needed in repo)
+chroma_db/
+indexed_documents.json
+
+# IDE / editor files
 .idea/
 .vscode/
 *.swp
@@ -31,6 +39,12 @@ Thumbs.db
 *:Zone.Identifier
 *.Zone.Identifier
 
-# Database files (optional - you might want to keep these)
-# chroma_db/
-# indexed_documents.json
+# Stray pip install artifacts
+=*
+
+# Logs
+*.log
+pdf_agent.log
+
+# ADK internal cache
+.adk/

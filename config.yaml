@@ -1,13 +1,28 @@
 # LLM Model Configuration
 llm_config:
-  junior_agent_model: "gemini-2.0-flash"
-  pdf_agent_model: "gemini-2.0-flash"  
-  default_model: "gemini-2.0-flash"
-  temperature: 0.3  # Lowered from 0.7 for more focused, factual responses
+  # Provider: "gemini" or "openrouter" (via LiteLLM)
+  provider: "openrouter"  # Change to "gemini" if needed
+  
+  # OpenRouter free models (used when provider is "openrouter")
+  openrouter_model: "meta-llama/llama-3.3-70b-instruct:free"
+  # Other free options:
+  # openrouter_model: "mistralai/mistral-7b-instruct:free"
+  # openrouter_model: "qwen/qwen3-4b:free"
+  
+  # Gemini models (used when provider is "gemini")
+  gemini_model: "gemini-2.5-flash"
+  
+  # Agent-specific overrides (optional - uses provider default if not set)
+  # junior_agent_model: "gemini-2.5-flash"
+  # pdf_agent_model: "gemini-2.5-flash"  
+  # insight_agent_model: "gemini-2.5-flash"
+  
+  default_model: "gemini-2.5-flash"
+  temperature: 0.3
   max_output_tokens: 4096
   enable_function_calling: true
   enable_caching: false
-  request_timeout: 60  # seconds
+  request_timeout: 60
 
 # RAG System Configuration
 rag_config:
@@ -17,12 +32,7 @@ rag_config:
   vector_dimensions: 768
   similarity_metric: "cosine"
   
-chromadb_config:
-  mode: "library"
-  host: "localhost"
-  port: 8000
-  persist_directory: "./chroma_db"
-  collection_name: "pdf_documents"
+# ChromaDB removed - now using Neo4j for all vector search
   
 search_config:
   max_results: 10  # Increased from 5 for more context
@@ -79,6 +89,29 @@ supported_formats:
   # web: [".html", ".htm", ".xml"]
   # data: [".csv", ".json"]
   
+# Neo4j Knowledge Graph Configuration (Phase 2.2)
+neo4j_config:
+  uri: "bolt://localhost:7687"
+  username: "neo4j"
+  password: "${NEO4J_PASSWORD}"  # Set in .env file
+  database: "neo4j"
+  
+# Agent-specific configurations
+retrieval_agent_config:
+  model: "gemini-2.0-flash"
+  max_results: 10
+  hybrid_weight: 0.7  # semantic vs keyword weight
+
+# Insight Agent Configuration (Knowledge Graph)
+insight_agent_config:
+  model: "gemini-2.0-flash"
+  max_path_length: 5        # Maximum hops for find_connections
+  serendipity_depth: 3      # Exploration depth for discovery
+  num_semantic_seeds: 3     # Seeds for serendipity search
+  max_results: 10           # Default result limit
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  embedding_dimensions: 384
+
 logging_config:
   level: "INFO"
   format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

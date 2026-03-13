@@ -1,5 +1,5 @@
 # Core Google ADK
-google-adk>=0.14.0
+google-adk>=1.2.1
 google-generativeai>=0.7.0
 google-auth>=2.23.0
 
@@ -11,6 +11,10 @@ pypdf>=3.17.0
 
 # Vector Database
 chromadb>=0.4.0
+
+# Knowledge Graph (Phase 2.2)
+neo4j>=5.0.0
+python-frontmatter>=1.0.0
 
 # Document Processing
 tqdm>=4.66.0

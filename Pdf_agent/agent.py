@@ -1,34 +1,24 @@
 """
 PDF Agent with RAG capabilities
-Uses LangChain tools for document retrieval and search
+Uses Neo4j for document retrieval and search
 """
 from google.adk.agents import LlmAgent
 from google.adk.tools import FunctionTool
-from .rag_tools import PDFRAGTool
+from .neo4j_rag_tools import Neo4jRAGTool
+import logging
 import uuid
 import json
 import logging
-import yaml
 import os
+
+# Import model provider
+from utils.model_provider import get_model
 
 # Setup logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-def load_llm_config():
-    """Load LLM configuration from config.yaml"""
-    config_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'config.yaml')
-    try:
-        with open(config_path, 'r') as file:
-            config = yaml.safe_load(file)
-            llm_config = config.get('llm_config', {})
-            # Get PDF agent specific model or fall back to default
-            model = llm_config.get('pdf_agent_model', llm_config.get('default_model', 'gemini-2.0-flash'))
-            logger.info(f"PDF Agent using model: {model}")
-            return model, llm_config
-    except Exception as e:
-        logger.warning(f"Could not load LLM config: {e}. Using default model.")
-        return 'gemini-2.0-flash', {}
+
 
 def create_Pdf_agent():
     """
@@ -38,10 +28,10 @@ def create_Pdf_agent():
         LlmAgent configured with document search tools
     """
     # Load model configuration
-    model_name, llm_config = load_llm_config()
+    model = get_model(agent_name="Pdf_agent")
     
-    # Initialize the RAG tool
-    rag_tool = PDFRAGTool()
+    # Initialize the Neo4j RAG tool
+    rag_tool = Neo4jRAGTool()
     
     # Create function tools for the agent
     # Note: FunctionTool in Google ADK only takes 'func' parameter
@@ -55,22 +45,21 @@ def create_Pdf_agent():
     # Create the PDF agent with configurable model
     Pdf_agent = LlmAgent(
         name="Pdf_agent",
-        model=model_name,  # Now configurable from config.yaml
+        model=model,  # Now configurable from config.yaml
         description="RAG Agent that can search and answer questions about documents using vector similarity search.",
         instruction="""
         You are a specialized RAG (Retrieval-Augmented Generation) Agent that helps users find information in their documents.
         
-        **IMPORTANT: AUTO-INDEXING BEHAVIOR**
-        - When I start up, I check if `auto_index_on_startup` is enabled in config.yaml
-        - If enabled AND the vector store is empty, I automatically index all documents in the Documents folder
-        - If the vector store already has documents, I skip auto-indexing to avoid duplicates
-        - This prevents the same documents from being indexed multiple times on each restart
+        **DOCUMENT STORAGE:**
+        - All documents are stored in Neo4j graph database
+        - Chunks have vector embeddings for semantic search
+        - Each result includes source document title and path
         
         **DOCUMENT MANAGEMENT TIPS:**
         - To add NEW documents: Place them in Documents folder, then use 'load_and_index_documents'
         - To completely re-index: Use 'clear_index' first, then 'load_and_index_documents'
         - To check what's indexed: Use 'get_statistics' to see document names and counts
-        - The system maintains a persistent vector database in ./chroma_db folder
+        - The system stores data in Neo4j database
         
         **TOOL SELECTION GUIDE - USE THE RIGHT TOOL FOR EACH QUERY:**
         

@@ -17,10 +17,10 @@ import glob
 from datetime import datetime
 
 from langchain_community.document_loaders import PyPDFLoader, DirectoryLoader, TextLoader
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_community.vectorstores import Chroma
-from langchain.schema import Document
+from langchain_core.documents import Document
 
 # Phase 2.1: Hybrid Search
 from rank_bm25 import BM25Okapi
